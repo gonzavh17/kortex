@@ -1,0 +1,30 @@
+{
+  "title": "Project handbook",
+  "guides": [
+    {
+      "id": "setup-guide",
+      "title": "Setup guide",
+      "source": "setup-guide.pdf"
+    },
+    {
+      "id": "operations-guide",
+      "title": "Operations guide",
+      "source": "operations-guide.pdf"
+    }
+  ],
+  "topics": [
+    {
+      "id": "installation",
+      "title": "Installation",
+      "refs": [{ "guide": "setup-guide", "page": 2 }]
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration",
+      "refs": [
+        { "guide": "setup-guide", "page": 3 },
+        { "guide": "operations-guide", "page": 1 }
+      ]
+    }
+  ]
+}

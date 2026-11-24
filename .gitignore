@@ -1,0 +1,8 @@
+/target
+# Local runtime data must never be committed
+/vaults/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env

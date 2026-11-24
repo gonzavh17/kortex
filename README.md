@@ -532,20 +532,21 @@ It doesn't read the originals, infer relations, or create a note per chunk.
 
 ```json
 {
-  "title": "Integrales",
+  "title": "Project handbook",
   "guides": [
-    { "id": "g-0603", "title": "06 03 Integrales inmediatas, sustitución y partes",
-      "source": "06 03 integral indefinida integrales inmediatas sustitución y partes - Ejercicios.pdf" }
+    { "id": "setup-guide", "title": "Setup guide", "source": "setup-guide.pdf" }
   ],
   "topics": [
-    { "id": "sustitucion", "title": "Sustitución", "refs": [{ "guide": "g-0603", "page": 2 }] },
-    { "id": "partes", "title": "Integración por partes", "refs": [{ "guide": "g-0603", "page": 3 }] }
+    { "id": "installation", "title": "Installation", "refs": [{ "guide": "setup-guide", "page": 2 }] },
+    { "id": "configuration", "title": "Configuration", "refs": [{ "guide": "setup-guide", "page": 3 }] }
   ]
 }
 ```
 
-A complete example is in [`examples/mat1-integrales.json`](examples/mat1-integrales.json),
-with 6 topics and 6 guides and no personal paths. The rules:
+A fuller example is in [`examples/project-handbook.json`](examples/project-handbook.json),
+with two guides and two topics. The source names and page numbers are illustrative.
+Before running the example commands, adapt the recipe to the files and pages indexed
+in your vault.
 
 - Only the keys shown above are allowed; any other key is an error. The recipe is
   limited to 1 MiB, 1–200 guides, 1–200 topics, and 1–50 `refs` per topic.
@@ -650,11 +651,11 @@ The map, topics, and guides appear in their group colors. To focus on them, type
 Kortex groups in the graph settings (*Groups*), or `graph.json` while the vault is
 closed; the next run adds the missing groups again.
 
-Example (Codex runs it against a temporary vault; adjust paths):
+The following command uses an existing Kortex vault named `demo`.
 
 ```sh
-./target/debug/kortex --data-dir <DATA_DIR> obsidian graph mat1 \
-  --map examples/mat1-integrales.json --output <OBSIDIAN_VAULT> --style-graph --no-mcp
+./target/debug/kortex --data-dir <DATA_DIR> obsidian graph demo \
+  --map examples/project-handbook.json --output <OBSIDIAN_VAULT> --style-graph --no-mcp
 ```
 
 ## Obsidian link-ids: bind existing notes to entities
@@ -670,7 +671,7 @@ topic and guide note with the key of its entity, by inserting **one** top-level 
 into its frontmatter, right after `kortex_vault`:
 
 ```yaml
-kortex_id: "mat1/sustitucion"
+kortex_id: "demo/installation"
 ```
 
 Nothing else in the note changes: not the body, your added text, CRLF line ends, other
@@ -682,9 +683,9 @@ titles alone:
 
 | Recipe item | Entity key | Note |
 |---|---|---|
-| Map | `--map-key` (for example `mat1/curso`) | `Kortex/<map>/<map>.md` |
-| Topic `id` | `<VAULT>/<id>` (for example `mat1/sustitucion`) | `Kortex/<map>/Temas/<topic>.md` |
-| Guide `id` | `<VAULT>/<id>` (for example `mat1/g-0603`) | `Kortex/<map>/Guías/<guide>.md` |
+| Map | `--map-key` (for example `demo/handbook`) | `Kortex/<map>/<map>.md` |
+| Topic `id` | `<VAULT>/<id>` (for example `demo/installation`) | `Kortex/<map>/Temas/<topic>.md` |
+| Guide `id` | `<VAULT>/<id>` (for example `demo/setup-guide`) | `Kortex/<map>/Guías/<guide>.md` |
 
 For each item, the entity must exist and its title must equal the recipe title exactly.
 The note at that path is compared with what `obsidian graph` would generate **now**
@@ -701,7 +702,7 @@ Conflicts, with a message in the entry's `conflicts`: a missing note; a symlink,
 symlinked folder or a non-regular file on the path; a note with another or several
 `kortex_id`; another note in the vault already claiming the key (each id marks one
 note, so `knowledge_add` is never ambiguous); a key that two recipe items would share
-(for example `--map-key mat1/sustitucion`); a note inside the data directory or inside
+(for example `--map-key demo/installation`); a note inside the data directory or inside
 the folder of an indexed source; a missing entity; an entity whose title differs; a
 human note or a note with edited frontmatter at the generated path. Kortex never
 guesses: resolve a conflict by hand (move your text to your own note, fix the entity
@@ -712,26 +713,26 @@ current schema) and writes nothing, in the vault, the data directory or anywhere
 It prints the plan on stdout; save it **outside** the Obsidian vault and review it:
 
 ```sh
-kortex obsidian link-ids mat1 --recipe examples/mat1-integrales.json \
-  --output ~/Obsidian/MAT1 --map-key mat1/curso > /tmp/mat1-link-plan.json
+kortex obsidian link-ids demo --recipe examples/project-handbook.json \
+  --output ~/Obsidian/Demo --map-key demo/handbook > /tmp/demo-link-plan.json
 ```
 
 ```json
 {
   "format": "kortex-link-ids/1",
-  "vault": "mat1", "obsidian": "/home/me/Obsidian/MAT1", "map_key": "mat1/curso",
-  "database": "/home/me/.local/share/kortex/vaults/mat1/kortex.db",
-  "recipe": { "path": "examples/mat1-integrales.json", "title": "Integrales", "sha256": "…" },
-  "summary": { "bind": 12, "confirm": 0, "bound": 0, "conflict": 1 },
+  "vault": "demo", "obsidian": "/home/me/Obsidian/Demo", "map_key": "demo/handbook",
+  "database": "/home/me/.local/share/kortex/vaults/demo/kortex.db",
+  "recipe": { "path": "examples/project-handbook.json", "title": "Project handbook", "sha256": "…" },
+  "summary": { "bind": 4, "confirm": 0, "bound": 0, "conflict": 1 },
   "ready": false,
   "entries": [
-    { "kind": "topic", "recipe_id": "sustitucion", "key": "mat1/sustitucion",
-      "title": "Sustitución", "path": "Kortex/Integrales/Temas/Sustitución.md",
-      "entity": { "kind": "topic", "title": "Sustitución" },
+    { "kind": "topic", "recipe_id": "installation", "key": "demo/installation",
+      "title": "Installation", "path": "Kortex/Project handbook/Temas/Installation.md",
+      "entity": { "kind": "topic", "title": "Installation" },
       "status": "bind",
       "evidence": "the note generated now from the recipe and the index, followed by 42 byte(s) of added text, which are kept",
       "old_sha256": "…", "new_sha256": "…",
-      "insert_line": "kortex_id: \"mat1/sustitucion\"", "conflicts": [] }
+      "insert_line": "kortex_id: \"demo/installation\"", "conflicts": [] }
   ],
   "warnings": []
 }
@@ -746,8 +747,8 @@ entries awaiting confirmation (the plan is still printed).
 **Apply.** Pass the reviewed plan with the same arguments:
 
 ```sh
-kortex obsidian link-ids mat1 --recipe examples/mat1-integrales.json \
-  --output ~/Obsidian/MAT1 --map-key mat1/curso --apply /tmp/mat1-link-plan.json
+kortex obsidian link-ids demo --recipe examples/project-handbook.json \
+  --output ~/Obsidian/Demo --map-key demo/handbook --apply /tmp/demo-link-plan.json
 ```
 
 1. Everything is derived again. The plan must match: vault, SQLite path, canonical Obsidian root,
@@ -773,7 +774,7 @@ plan reports every entry `unchanged`.
 **Afterwards.** `kortex obsidian graph` with the same recipe and index still reports
 bound pristine notes as `unchanged`; notes with your edits still conflict, as before.
 An agent can link new items to the bound notes with `knowledge_add`, for example
-`link_to: "mat1/sustitucion"`.
+`link_to: "demo/installation"`.
 
 ## MCP server
 
@@ -1241,7 +1242,7 @@ src/managed_note.rs  knowledge_note_get/_put/_publish: revisions, typed links, a
 src/obsidian.rs  one generated note: rendering, file:// URLs, never-overwrite write
 src/obsidian_map.rs  recipe-driven map/topic/guide notes, graph.json color groups
 src/obsidian_link.rs  `obsidian link-ids`: reviewed plan binding those notes to entities by kortex_id
-examples/      sample recipe (mat1-integrales.json)
+examples/      sample recipe (project-handbook.json)
 src/build.rs   `kortex build`: path checks, ingest, automatic path-based Obsidian view
 src/claude_mcp.rs  post-publication `claude mcp add` (user scope), read-only config check
 src/detail.rs  `build --detail types`: hash check, name resolution, per-type notes
