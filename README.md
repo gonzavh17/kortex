@@ -1295,3 +1295,8 @@ tests/common/  shared fixtures (minimal PDF builder, Windows-1252 Delphi unit)
   `kortex_id`, but the managed note's wikilink is only updated at its next publication.
   If the target's `kortex_id` is removed or duplicated, that publication stays
   `pending` until the lookup resolves again.
+
+## License
+
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
+[MIT license](LICENSE-MIT) at your option.
